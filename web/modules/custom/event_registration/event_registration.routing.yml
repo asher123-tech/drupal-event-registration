@@ -1,0 +1,47 @@
+event_registration.settings:
+  path: '/admin/config/event_registration/settings'
+  defaults:
+    _form: '\Drupal\event_registration\Form\SettingsForm'
+    _title: 'Event Registration Settings'
+  requirements:
+    _permission: 'administer event registration'
+
+event_registration.add_event:
+  path: '/admin/event_registration/add-event'
+  defaults:
+    _form: '\Drupal\event_registration\Form\EventAddForm'
+    _title: 'Add Event'
+  requirements:
+    _permission: 'administer event registration'
+
+event_registration.admin_list:
+  path: '/admin/event_registration/list'
+  defaults:
+    _form: '\Drupal\event_registration\Form\AdminListForm'
+    _title: 'Registration List'
+  requirements:
+    _permission: 'administer event registration'
+
+event_registration.export:
+  path: '/admin/event_registration/export'
+  defaults:
+    _controller: '\Drupal\event_registration\Controller\AdminListController::exportCsv'
+    _title: 'Export CSV'
+  requirements:
+    _permission: 'administer event registration'
+
+event_registration.register:
+  path: '/event/register'
+  defaults:
+    _form: '\Drupal\event_registration\Form\RegistrationForm'
+    _title: 'Event Registration'
+  requirements:
+    _access: 'TRUE'
+
+event_registration.front:
+  path: '/home'
+  defaults:
+    _controller: '\Drupal\event_registration\Controller\FrontPageController::content'
+    _title: 'Welcome'
+  requirements:
+    _access: 'TRUE'
