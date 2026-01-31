@@ -1,0 +1,6 @@
+name: Event Registration
+type: module
+description: 'Manages event creation, user registration with AJAX dependencies, custom database storage, and administrative reporting.'
+package: Custom
+core_version_requirement: ^10
+dependencies: []

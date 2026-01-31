@@ -1,0 +1,122 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall hooks for the Event Registration module.
+ */
+
+/**
+ * Implements hook_schema().
+ */
+function event_registration_schema() {
+  $schema['event_registration_events'] = [
+    'description' => 'Stores event configuration.',
+    'fields' => [
+      'id' => [
+        'description' => 'Primary key.',
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'name' => [
+        'description' => 'Event name.',
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'default' => '',
+      ],
+      'category' => [
+        'description' => 'Event category.',
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'default' => '',
+      ],
+      'event_date' => [
+        'description' => 'Event date.',
+        'type' => 'date',
+        'not null' => TRUE,
+      ],
+      'reg_start' => [
+        'description' => 'Registration start date.',
+        'type' => 'date',
+        'not null' => TRUE,
+      ],
+      'reg_end' => [
+        'description' => 'Registration end date.',
+        'type' => 'date',
+        'not null' => TRUE,
+      ],
+    ],
+    'primary key' => ['id'],
+    'indexes' => [
+      'category' => ['category'],
+      'event_date' => ['event_date'],
+    ],
+  ];
+
+  $schema['event_registration_data'] = [
+    'description' => 'Stores user registration submissions.',
+    'fields' => [
+      'id' => [
+        'description' => 'Primary key.',
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'full_name' => [
+        'description' => 'Registrant full name.',
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'default' => '',
+      ],
+      'email' => [
+        'description' => 'Registrant email.',
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'default' => '',
+      ],
+      'college' => [
+        'description' => 'Registrant college.',
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => FALSE,
+        'default' => '',
+      ],
+      'department' => [
+        'description' => 'Registrant department.',
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => FALSE,
+        'default' => '',
+      ],
+      'event_id' => [
+        'description' => 'Foreign key to event_registration_events.id.',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'created' => [
+        'description' => 'Timestamp when the registration was created.',
+        'type' => 'int',
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+    ],
+    'primary key' => ['id'],
+    'foreign keys' => [
+      'event_id' => [
+        'table' => 'event_registration_events',
+        'columns' => ['event_id' => 'id'],
+      ],
+    ],
+    'indexes' => [
+      'event_id' => ['event_id'],
+      'email_event' => ['email', 'event_id'],
+    ],
+  ];
+
+  return $schema;
+}
