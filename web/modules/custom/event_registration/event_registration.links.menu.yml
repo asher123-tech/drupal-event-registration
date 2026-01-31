@@ -1,0 +1,27 @@
+event_registration.settings:
+  title: 'Event Registration Settings'
+  route_name: event_registration.settings
+  description: 'Configure admin email and notifications.'
+  parent: system.admin_config
+  weight: 10
+
+event_registration.add_event:
+  title: 'Add Event'
+  route_name: event_registration.add_event
+  description: 'Create a new event.'
+  parent: system.admin
+  weight: 0
+
+event_registration.admin_list:
+  title: 'Registration List'
+  route_name: event_registration.admin_list
+  description: 'View and filter registrations.'
+  parent: system.admin
+  weight: 1
+
+event_registration.export:
+  title: 'Export CSV'
+  route_name: event_registration.export
+  description: 'Export registrations as CSV.'
+  parent: system.admin
+  weight: 2

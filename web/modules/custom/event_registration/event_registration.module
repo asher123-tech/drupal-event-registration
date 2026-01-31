@@ -1,0 +1,27 @@
+<?php
+
+/**
+ * @file
+ * Primary module hooks for Event Registration.
+ */
+
+/**
+ * Implements hook_mail().
+ */
+function event_registration_mail($key, &$message, $params) {
+  $options = [
+    'langcode' => $message['langcode'],
+  ];
+
+  switch ($key) {
+    case 'registration_confirmation':
+      $message['from'] = \Drupal::config('system.site')->get('mail');
+      $message['subject'] = t('Event Registration Confirmation', [], $options);
+      $message['headers']['Content-Type'] = 'text/html; charset=UTF-8';
+      $message['body'][] = '<p>' . t('Hello @name,', ['@name' => $params['name']], $options) . '</p>';
+      $message['body'][] = '<p>' . t('Your registration for @event has been received.', ['@event' => $params['event_name']], $options) . '</p>';
+      $message['body'][] = '<p>' . t('Event date: @date', ['@date' => $params['event_date']], $options) . '</p>';
+      $message['body'][] = '<p>' . t('Thank you for registering.') . '</p>';
+      break;
+  }
+}
